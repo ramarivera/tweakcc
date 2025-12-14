@@ -51,6 +51,7 @@ import {
   addSetStateFnAccessAtToolChangeComponentScope,
 } from './toolsets.js';
 import { writeConversationTitle } from './conversationTitle.js';
+import { writeHideAutoCompactMessage } from './hideAutoCompactMessage.js';
 import {
   restoreNativeBinaryFromBackup,
   restoreClijsFromBackup,
@@ -623,6 +624,9 @@ export const applyCustomization = async (
   if (config.settings.misc?.enableConversationTitle ?? true) {
     if ((result = writeConversationTitle(content))) content = result;
   }
+
+  // Hide auto-compact message (always enabled)
+  if ((result = writeHideAutoCompactMessage(content))) content = result;
 
   // Write the modified content back
   if (ccInstInfo.nativeInstallationPath) {
